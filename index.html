@@ -1,0 +1,1342 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Hoş Geldin Abloş ✨</title>
+
+    <!-- Google Fonts with Latin-Extended support for Turkish characters -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        /* Typography & Base Setup */
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            user-select: none;
+            -webkit-user-select: none;
+            touch-action: manipulation;
+        }
+
+        .font-pacifico {
+            font-family: 'Pacifico', cursive;
+        }
+
+        .font-playfair {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Background Themes */
+        .bg-festive-warm {
+            background: linear-gradient(135deg, #fff5f0 0%, #fde2d8 35%, #f9d5c5 70%, #f6e6d9 100%);
+            transition: background 1.2s ease-in-out;
+        }
+
+        .bg-festive-night {
+            background: radial-gradient(circle at bottom, #2b1d42 0%, #16112b 55%, #090714 100%);
+            transition: background 1.2s ease-in-out;
+        }
+
+        /* Background Canvas */
+        #bgCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* Stage Transitions */
+        .stage {
+            position: relative;
+            z-index: 10;
+            min-height: 100vh;
+            width: 100%;
+            display: none;
+            opacity: 0;
+            transform: translateY(16px) scale(0.98);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .stage.active {
+            display: flex;
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        /* Animations */
+        @keyframes bounceCelebration {
+            0%, 100% { transform: translateY(0) rotate(-3deg) scale(1); }
+            50% { transform: translateY(-14px) rotate(3deg) scale(1.08); }
+        }
+
+        .animate-celebrate {
+            animation: bounceCelebration 2.2s ease-in-out infinite;
+        }
+
+        @keyframes floatGentle {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .animate-float {
+            animation: floatGentle 3s ease-in-out infinite;
+        }
+
+        @keyframes shakeError {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-10px) rotate(-2deg); }
+            40% { transform: translateX(10px) rotate(2deg); }
+            60% { transform: translateX(-8px) rotate(-1deg); }
+            80% { transform: translateX(8px) rotate(1deg); }
+        }
+
+        .animate-shake {
+            animation: shakeError 0.45s ease-in-out;
+        }
+
+        @keyframes wiggleExcited {
+            0%, 100% { transform: rotate(0deg) scale(1); }
+            20% { transform: rotate(-6deg) scale(1.06); }
+            40% { transform: rotate(6deg) scale(1.08); }
+            60% { transform: rotate(-4deg) scale(1.05); }
+            80% { transform: rotate(4deg) scale(1.03); }
+        }
+
+        .animate-wiggle {
+            animation: wiggleExcited 0.5s ease-in-out;
+        }
+
+        /* Envelope Styling */
+        .envelope-wrapper {
+            position: relative;
+            width: 280px;
+            height: 190px;
+            cursor: pointer;
+            perspective: 1000px;
+        }
+
+        @media (min-width: 640px) {
+            .envelope-wrapper {
+                width: 330px;
+                height: 220px;
+            }
+        }
+
+        .envelope-body {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(145deg, #fdf3e7, #f5dec5);
+            border-radius: 14px;
+            box-shadow: 0 20px 45px rgba(139, 76, 57, 0.25), inset 0 0 0 2px rgba(255, 255, 255, 0.7);
+            overflow: hidden;
+        }
+
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 140px solid transparent;
+            border-right: 140px solid transparent;
+            border-top: 110px solid #ecc9a7;
+            transform-origin: top center;
+            transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 4;
+            filter: drop-shadow(0 4px 6px rgba(139, 76, 57, 0.15));
+        }
+
+        @media (min-width: 640px) {
+            .envelope-flap {
+                border-left-width: 165px;
+                border-right-width: 165px;
+                border-top-width: 125px;
+            }
+        }
+
+        .envelope-wrapper.opened .envelope-flap {
+            transform: rotateX(180deg);
+            z-index: 1;
+        }
+
+        .envelope-bottom {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 140px solid transparent;
+            border-right: 140px solid transparent;
+            border-bottom: 105px solid #f2d3b5;
+            z-index: 3;
+        }
+
+        @media (min-width: 640px) {
+            .envelope-bottom {
+                border-left-width: 165px;
+                border-right-width: 165px;
+                border-bottom-width: 120px;
+            }
+        }
+
+        .wax-seal {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -45%);
+            width: 58px;
+            height: 58px;
+            background: radial-gradient(circle at 30% 30%, #e11d48, #9f1239);
+            border-radius: 50%;
+            z-index: 5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 6px 15px rgba(159, 18, 57, 0.45), inset 0 2px 4px rgba(255, 255, 255, 0.35);
+            transition: transform 0.4s ease, opacity 0.4s ease;
+        }
+
+        .envelope-wrapper.cracked .wax-seal {
+            transform: translate(-50%, -45%) scale(1.18) rotate(-8deg);
+            box-shadow: 0 0 22px rgba(225, 29, 72, 0.75);
+        }
+
+        .envelope-wrapper.opened .wax-seal {
+            opacity: 0;
+            transform: translate(-50%, -45%) scale(0.4);
+        }
+
+        /* Letter Paper Styling */
+        .letter-paper {
+            background: linear-gradient(160deg, rgba(255, 251, 245, 0.94) 0%, rgba(253, 242, 233, 0.92) 100%);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 2px solid rgba(235, 185, 160, 0.7);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45), 0 0 35px rgba(244, 114, 182, 0.2);
+            animation: letterSlideUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes letterSlideUp {
+            0% {
+                opacity: 0;
+                transform: translateY(60px) scale(0.92);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* Typewriter Cursor */
+        .cursor-blink {
+            display: inline-block;
+            width: 3px;
+            height: 1.15em;
+            background-color: #be123c;
+            margin-left: 3px;
+            vertical-align: middle;
+            animation: blink 0.8s step-end infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* Mini Barista Cup & Steam Animations */
+        @keyframes steamRise {
+            0% { transform: translateY(6px) scaleX(1); opacity: 0; }
+            40% { opacity: 0.7; }
+            100% { transform: translateY(-20px) scaleX(1.3); opacity: 0; }
+        }
+
+        .steam-line {
+            animation: steamRise 1.8s ease-in-out infinite;
+        }
+
+        .steam-line:nth-child(2) {
+            animation-delay: 0.5s;
+        }
+
+        .steam-line:nth-child(3) {
+            animation-delay: 1s;
+        }
+
+        @keyframes popSuccess {
+            0% { transform: translate(-50%, 10px) scale(0.7); opacity: 0; }
+            30% { transform: translate(-50%, -12px) scale(1.1); opacity: 1; }
+            80% { transform: translate(-50%, -22px) scale(1); opacity: 1; }
+            100% { transform: translate(-50%, -32px) scale(0.95); opacity: 0; }
+        }
+
+        .animate-pop-success {
+            animation: popSuccess 0.9s ease-out forwards;
+        }
+
+        @keyframes cupSplash {
+            0%, 100% { transform: scale(1); }
+            40% { transform: scale(1.07, 0.95); }
+            70% { transform: scale(0.97, 1.04); }
+        }
+
+        .animate-cup-splash {
+            animation: cupSplash 0.32s ease-out;
+        }
+    </style>
+</head>
+<body class="bg-festive-warm text-stone-800 min-h-screen relative overflow-x-hidden">
+
+    <!-- Global Animated Background Canvas (Sparkles/Confetti in Stages 1-3, Fireworks/Roses in Stage 4) -->
+    <canvas id="bgCanvas"></canvas>
+
+    <!-- Sound Mute/Unmute Toggle Button -->
+    <button id="soundToggle"
+        aria-label="Sesi Aç/Kapat"
+        class="fixed top-4 right-4 z-50 bg-white/80 hover:bg-white text-rose-700 backdrop-blur-md shadow-lg border border-rose-200/80 rounded-full p-3 transition-all duration-200 active:scale-95 flex items-center gap-1.5 text-sm font-medium">
+        <span id="soundIcon" class="text-lg">🔊</span>
+        <span class="hidden sm:inline" id="soundLabel">Ses Açık</span>
+    </button>
+
+    <!-- ========================================================= -->
+    <!-- STAGE 1: OPENING SCREEN (İLK AÇILIŞ)                      -->
+    <!-- ========================================================= -->
+    <section id="stage1" class="stage active flex-col items-center justify-center px-5 py-10 text-center">
+        <div class="max-w-lg w-full bg-white/75 backdrop-blur-md rounded-3xl p-8 sm:p-10 shadow-2xl border border-white/80">
+            <!-- Animated Party Emojis -->
+            <div class="text-7xl sm:text-8xl mb-5 animate-celebrate select-none" aria-hidden="true">
+                🥳🥳
+            </div>
+
+            <!-- Greeting Heading -->
+            <h1 class="font-pacifico text-4xl sm:text-5xl text-rose-600 drop-shadow-sm mb-8 leading-snug">
+                Hoş geldin Abloş
+            </h1>
+
+            <!-- Start Button -->
+            <button id="startBtn"
+                class="w-full sm:w-auto px-10 py-4 bg-gradient-to-r from-rose-500 via-pink-500 to-amber-500 hover:from-rose-600 hover:to-amber-600 text-white font-semibold text-lg rounded-full shadow-lg shadow-rose-300/60 transition-all duration-300 transform hover:scale-105 active:scale-95">
+                Başla →
+            </button>
+        </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- STAGE 2: QUESTION STAGE (SORU AŞAMASI)                    -->
+    <!-- ========================================================= -->
+    <section id="stage2" class="stage flex-col items-center justify-center px-5 py-10 text-center">
+        <div class="max-w-xl w-full bg-white/80 backdrop-blur-md rounded-3xl p-7 sm:p-10 shadow-2xl border border-white/80">
+            <div class="inline-block px-4 py-1.5 rounded-full bg-amber-100 text-amber-800 text-xs sm:text-sm font-semibold tracking-wide mb-4">
+                1. Aşama • Küçük Bir Soru 💭
+            </div>
+
+            <h2 class="font-playfair text-3xl sm:text-4xl font-bold text-stone-800 mb-3">
+                En sevdiğin içecek nedir?
+            </h2>
+            <p class="text-stone-500 text-sm sm:text-base mb-8">
+                Doğru cevabı seçersen sürpriz oyun açılacak!
+            </p>
+
+            <!-- Options Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 mb-6">
+                <!-- Option 1: Çay -->
+                <button id="btnTea"
+                    class="group flex flex-col items-center justify-center p-6 sm:p-7 rounded-2xl bg-gradient-to-b from-amber-50 to-orange-50 hover:from-amber-100 hover:to-orange-100 border-2 border-amber-200 hover:border-amber-400 shadow-md hover:shadow-xl transition-all duration-200 active:scale-95">
+                    <span class="text-5xl sm:text-6xl mb-3 transform group-hover:scale-110 transition-transform">🍵</span>
+                    <span class="text-xl font-bold text-stone-800">Çay</span>
+                </button>
+
+                <!-- Option 2: Kahve -->
+                <button id="btnCoffee"
+                    class="group flex flex-col items-center justify-center p-6 sm:p-7 rounded-2xl bg-gradient-to-b from-stone-100 to-amber-100/70 hover:from-amber-100 hover:to-rose-100 border-2 border-amber-300 hover:border-rose-400 shadow-md hover:shadow-xl transition-all duration-200 active:scale-95">
+                    <span class="text-5xl sm:text-6xl mb-3 transform group-hover:scale-110 transition-transform">☕</span>
+                    <span class="text-xl font-bold text-stone-800">Kahve</span>
+                </button>
+            </div>
+
+            <!-- Feedback Message Box -->
+            <div id="questionFeedback" class="min-h-[52px] flex items-center justify-center">
+                <!-- Populated dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- STAGE 3: 30-SECOND MINI BARISTA COFFEE GAME               -->
+    <!-- ========================================================= -->
+    <section id="stage3" class="stage flex-col items-center justify-center px-4 py-6 text-center">
+        <div class="max-w-lg w-full bg-white/85 backdrop-blur-md rounded-3xl p-4 sm:p-6 shadow-2xl border border-white/80 flex flex-col relative">
+            <!-- Game Header & HUD -->
+            <div class="flex items-center justify-between gap-2 mb-3 px-1">
+                <div class="text-left">
+                    <h2 class="font-playfair text-xl sm:text-2xl font-bold text-amber-900">
+                        Mini Barista ☕
+                    </h2>
+                    <p class="text-xs text-stone-500">İstenen malzemelere dokun!</p>
+                </div>
+
+                <!-- Timer & Score Pills -->
+                <div class="flex items-center gap-2">
+                    <div class="bg-amber-100 border border-amber-200 px-3 py-1.5 rounded-xl flex items-center gap-1.5">
+                        <span class="text-base">⏱️</span>
+                        <span id="gameTimer" class="font-bold text-amber-900 tabular-nums text-sm sm:text-base">30 sn</span>
+                    </div>
+                    <div class="bg-rose-100 border border-rose-200 px-3 py-1.5 rounded-xl flex items-center gap-1.5">
+                        <span id="gameScore" class="font-bold text-rose-800 tabular-nums text-sm sm:text-base">Hazırlanan: 0 ☕</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Barista Play Area -->
+            <div id="baristaArena" class="relative w-full rounded-2xl overflow-hidden bg-gradient-to-b from-amber-50 via-orange-50/70 to-amber-100/90 border-2 border-amber-200/80 shadow-inner p-4 sm:p-5 flex flex-col items-center justify-between min-h-[430px]">
+
+                <!-- Order Card -->
+                <div id="orderCard" class="w-full bg-white/95 rounded-2xl p-3.5 shadow-md border border-amber-200/90 transition-transform duration-200">
+                    <div class="text-xs font-semibold uppercase tracking-wider text-amber-700 mb-1">Sıradaki Sipariş</div>
+                    <div id="orderName" class="font-playfair text-xl sm:text-2xl font-bold text-stone-800 mb-2.5">Sade Kahve</div>
+                    <div id="orderSlots" class="flex items-center justify-center gap-2.5 flex-wrap">
+                        <!-- Dynamically populated ingredient slots -->
+                    </div>
+                </div>
+
+                <!-- Center Illustrated Coffee Cup + Popups -->
+                <div class="relative my-4 flex flex-col items-center justify-center">
+                    <!-- Floating Feedback Popup (+1 ☕ Harika! or Tip) -->
+                    <div id="baristaPopup" class="pointer-events-none absolute -top-6 left-1/2 -translate-x-1/2 z-30 whitespace-nowrap font-bold text-base sm:text-lg"></div>
+
+                    <!-- Rising Steam (visible when coffee is added) -->
+                    <div id="cupSteam" class="flex gap-2.5 h-7 mb-0.5 opacity-0 transition-opacity duration-300">
+                        <span class="steam-line w-1.5 h-6 bg-amber-900/20 rounded-full blur-[1px]"></span>
+                        <span class="steam-line w-1.5 h-7 bg-amber-900/25 rounded-full blur-[1px]"></span>
+                        <span class="steam-line w-1.5 h-5 bg-amber-900/20 rounded-full blur-[1px]"></span>
+                    </div>
+
+                    <!-- CSS Coffee Cup & Saucer -->
+                    <div id="coffeeCupWrap" class="relative flex flex-col items-center">
+                        <div class="relative flex items-center">
+                            <!-- Cup Body -->
+                            <div class="relative w-28 h-24 sm:w-32 sm:h-28 bg-white rounded-b-[2.2rem] rounded-t-md border-4 border-stone-200 shadow-lg overflow-hidden flex flex-col justify-end">
+                                <!-- Liquid Layers -->
+                                <div id="layerChoco" class="w-full h-0 bg-gradient-to-r from-amber-950 via-stone-900 to-amber-950 transition-all duration-300 flex items-center justify-center text-xs"></div>
+                                <div id="layerMilk" class="w-full h-0 bg-gradient-to-r from-amber-50 via-orange-50 to-amber-100 transition-all duration-300"></div>
+                                <div id="layerCoffee" class="w-full h-0 bg-gradient-to-r from-amber-900 via-amber-800 to-amber-900 transition-all duration-300"></div>
+
+                                <!-- Ice Cubes Overlay -->
+                                <div id="layerIce" class="pointer-events-none absolute inset-0 flex items-center justify-center gap-1.5 opacity-0 transition-opacity duration-300">
+                                    <span class="text-xl drop-shadow">🧊</span>
+                                    <span class="text-lg drop-shadow -mt-3">🧊</span>
+                                </div>
+
+                                <!-- Cute Cup Gloss -->
+                                <div class="pointer-events-none absolute top-2 left-2 w-2 h-14 bg-white/40 rounded-full"></div>
+                            </div>
+                            <!-- Cup Handle -->
+                            <div class="w-6 h-12 sm:w-7 sm:h-14 border-4 border-stone-200 rounded-r-full -ml-1 bg-transparent"></div>
+                        </div>
+                        <!-- Saucer -->
+                        <div class="w-36 sm:w-40 h-3.5 bg-gradient-to-b from-stone-100 to-stone-300 rounded-full -mt-1 shadow-md border border-stone-200"></div>
+                    </div>
+                </div>
+
+                <!-- 4 Tactile Ingredient Buttons -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 w-full">
+                    <button data-ingredient="coffee" class="ingredient-btn flex flex-col items-center justify-center py-3 px-2 rounded-2xl bg-white hover:bg-amber-50 border-2 border-amber-200 hover:border-amber-400 shadow-sm active:scale-95 transition-all">
+                        <span class="text-2xl sm:text-3xl mb-0.5">☕</span>
+                        <span class="text-xs sm:text-sm font-bold text-stone-800">Kahve</span>
+                    </button>
+                    <button data-ingredient="milk" class="ingredient-btn flex flex-col items-center justify-center py-3 px-2 rounded-2xl bg-white hover:bg-amber-50 border-2 border-amber-200 hover:border-amber-400 shadow-sm active:scale-95 transition-all">
+                        <span class="text-2xl sm:text-3xl mb-0.5">🥛</span>
+                        <span class="text-xs sm:text-sm font-bold text-stone-800">Süt</span>
+                    </button>
+                    <button data-ingredient="ice" class="ingredient-btn flex flex-col items-center justify-center py-3 px-2 rounded-2xl bg-white hover:bg-sky-50 border-2 border-sky-200 hover:border-sky-400 shadow-sm active:scale-95 transition-all">
+                        <span class="text-2xl sm:text-3xl mb-0.5">🧊</span>
+                        <span class="text-xs sm:text-sm font-bold text-stone-800">Buz</span>
+                    </button>
+                    <button data-ingredient="choco" class="ingredient-btn flex flex-col items-center justify-center py-3 px-2 rounded-2xl bg-white hover:bg-orange-50 border-2 border-amber-300 hover:border-amber-500 shadow-sm active:scale-95 transition-all">
+                        <span class="text-2xl sm:text-3xl mb-0.5">🍫</span>
+                        <span class="text-xs sm:text-sm font-bold text-stone-800">Çikolata</span>
+                    </button>
+                </div>
+
+                <!-- Pre-game Overlay -->
+                <div id="gameStartOverlay" class="absolute inset-0 bg-amber-950/35 backdrop-blur-[3px] flex flex-col items-center justify-center p-6 text-center z-20">
+                    <div class="bg-white/95 rounded-2xl p-6 shadow-xl max-w-sm w-full border border-amber-200">
+                        <div class="text-5xl mb-3">☕✨</div>
+                        <h3 class="font-playfair text-2xl font-bold text-amber-900 mb-2">Mini Barista</h3>
+                        <p class="text-stone-600 text-sm sm:text-base mb-5 leading-relaxed">
+                            30 saniyede siparişleri hazırla! İstenen malzemelere dokun ☕
+                        </p>
+                        <button id="startGameBtn"
+                            class="w-full py-3.5 px-6 bg-gradient-to-r from-amber-600 to-rose-500 hover:from-amber-700 hover:to-rose-600 text-white font-semibold rounded-xl shadow-lg transition-all active:scale-95">
+                            Oyuna Başla ☕
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Post-game Overlay -->
+                <div id="gameEndOverlay" class="hidden absolute inset-0 bg-amber-950/45 backdrop-blur-sm flex-col items-center justify-center p-6 text-center z-20">
+                    <div class="bg-white/95 rounded-2xl p-6 sm:p-7 shadow-2xl max-w-sm w-full border border-rose-200">
+                        <div class="text-5xl mb-3 animate-bounce">🎉☕</div>
+                        <h3 class="font-playfair text-2xl font-bold text-rose-700 mb-2">Süre Doldu! 🎉</h3>
+                        <p class="text-stone-700 text-base sm:text-lg font-semibold mb-6">
+                            <span id="finalScore" class="text-amber-800 font-bold">0</span> nefis kahve hazırladın!
+                        </p>
+                        <button id="goToEnvelopeBtn"
+                            class="w-full py-3.5 px-6 bg-gradient-to-r from-rose-500 via-pink-500 to-amber-500 hover:from-rose-600 hover:to-amber-600 text-white font-semibold rounded-xl shadow-lg transition-all transform hover:scale-105 active:scale-95">
+                            Sürprize Geç →
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- STAGE 4: INTERACTIVE ENVELOPE SCREEN                      -->
+    <!-- ========================================================= -->
+    <section id="stage4" class="stage flex-col items-center justify-center px-4 py-8 text-center">
+        <div id="envelopeView" class="flex flex-col items-center justify-center max-w-md w-full cursor-pointer py-8">
+            <div id="envelopeWrapper" class="envelope-wrapper animate-float mb-8">
+                <div class="envelope-body">
+                    <div class="envelope-flap"></div>
+                    <div class="envelope-bottom"></div>
+                    <!-- Wax Heart Seal -->
+                    <div class="wax-seal">
+                        <span class="text-2xl text-rose-100 drop-shadow">❤️</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tap / Enter Counter Badge -->
+            <div id="envelopeCounter" class="min-h-[36px] mb-3 flex items-center justify-center">
+                <span class="px-4 py-1 rounded-full bg-rose-100/90 text-rose-700 text-sm font-semibold shadow-sm border border-rose-200">
+                    💌 Senin için bir zarf var...
+                </span>
+            </div>
+
+            <!-- Exact Instruction Text -->
+            <div class="bg-white/80 backdrop-blur-md rounded-2xl px-6 py-4 shadow-lg border border-white/90">
+                <p class="text-stone-800 font-semibold text-base sm:text-lg leading-relaxed">
+                    Zarfı açmak için ekrana 2 kere dokun
+                </p>
+                <p class="text-stone-500 text-sm sm:text-base mt-1">
+                    (Bilgisayardaysan 2 kere Enter'a bas)
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- STAGE 5: FINAL BIRTHDAY LETTER + ROSES & FIREWORKS        -->
+    <!-- ========================================================= -->
+    <section id="stage5" class="stage flex-col items-center justify-center px-4 py-8 text-center">
+        <div id="letterView" class="flex flex-col items-center justify-center max-w-2xl w-full my-auto py-4">
+            <div class="letter-paper relative w-full rounded-3xl p-6 sm:p-10 text-left overflow-hidden">
+                <!-- Decorative Rose Corners -->
+                <span class="absolute top-3 left-4 text-2xl sm:text-3xl opacity-85 select-none">🌹</span>
+                <span class="absolute top-3 right-4 text-2xl sm:text-3xl opacity-85 select-none">🌹</span>
+                <span class="absolute bottom-3 left-4 text-2xl sm:text-3xl opacity-85 select-none">✨</span>
+                <span class="absolute bottom-3 right-4 text-2xl sm:text-3xl opacity-85 select-none">🎂</span>
+
+                <!-- Letter Header -->
+                <div class="text-center mb-5 pt-2">
+                    <span class="inline-block text-xs sm:text-sm uppercase tracking-widest text-rose-600 font-semibold bg-rose-100/80 px-3 py-1 rounded-full mb-2">
+                        İyi Ki Doğdun Abloş
+                    </span>
+                    <div class="w-16 h-0.5 bg-gradient-to-r from-transparent via-rose-400 to-transparent mx-auto"></div>
+                </div>
+
+                <!-- Typewriter Message Container -->
+                <div class="min-h-[190px] sm:min-h-[210px] max-h-[55vh] overflow-y-auto px-1 sm:px-3 py-2">
+                    <p class="font-playfair text-stone-800 text-lg sm:text-2xl leading-relaxed sm:leading-loose font-semibold">
+                        <span id="typewriterText"></span><span id="typewriterCursor" class="cursor-blink"></span>
+                    </p>
+                </div>
+
+                <!-- Post-Typing Action Buttons -->
+                <div id="letterActions" class="hidden mt-6 pt-4 border-t border-rose-200/70 flex flex-wrap items-center justify-center gap-3">
+                    <button id="extraFireworksBtn"
+                        class="px-6 py-3 bg-gradient-to-r from-rose-500 via-pink-500 to-amber-500 hover:from-rose-600 hover:to-amber-600 text-white font-semibold rounded-full shadow-lg shadow-rose-500/30 transition-all transform hover:scale-105 active:scale-95 text-sm sm:text-base">
+                        Havai Fişek At 🎆
+                    </button>
+                    <button id="rereadBtn"
+                        class="px-5 py-3 bg-white/90 hover:bg-white text-rose-700 font-semibold rounded-full border border-rose-200 shadow-md transition-all active:scale-95 text-sm sm:text-base">
+                        Tekrar İzle ↺
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        /* =========================================================
+           1. GENTLE WEB AUDIO API SOUND EFFECTS (NO EXTERNAL FILES)
+           ========================================================= */
+        const SoundFX = (() => {
+            let ctx = null;
+            let enabled = true;
+
+            function init() {
+                if (!ctx) {
+                    const AudioContext = window.AudioContext || window.webkitAudioContext;
+                    if (AudioContext) ctx = new AudioContext();
+                }
+                if (ctx && ctx.state === 'suspended') {
+                    ctx.resume();
+                }
+            }
+
+            function playTone(freq, duration, type = 'sine', volume = 0.12, slideTo = null) {
+                if (!enabled) return;
+                try {
+                    init();
+                    if (!ctx) return;
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = type;
+                    osc.frequency.setValueAtTime(freq, ctx.currentTime);
+                    if (slideTo) {
+                        osc.frequency.exponentialRampToValueAtTime(slideTo, ctx.currentTime + duration);
+                    }
+                    gain.gain.setValueAtTime(volume, ctx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start();
+                    osc.stop(ctx.currentTime + duration);
+                } catch (e) {
+                    // Ignore audio autoplay restrictions gracefully
+                }
+            }
+
+            return {
+                toggle() {
+                    enabled = !enabled;
+                    if (enabled) init();
+                    return enabled;
+                },
+                isEnabled() { return enabled; },
+                chime() {
+                    playTone(587.33, 0.18, 'sine', 0.12);
+                    setTimeout(() => playTone(880, 0.25, 'sine', 0.12), 90);
+                },
+                success() {
+                    playTone(523.25, 0.15, 'triangle', 0.14);
+                    setTimeout(() => playTone(659.25, 0.15, 'triangle', 0.14), 100);
+                    setTimeout(() => playTone(783.99, 0.25, 'triangle', 0.15), 200);
+                    setTimeout(() => playTone(1046.5, 0.4, 'sine', 0.14), 310);
+                },
+                error() {
+                    playTone(260, 0.18, 'sawtooth', 0.08, 180);
+                    setTimeout(() => playTone(200, 0.22, 'sawtooth', 0.08, 150), 120);
+                },
+                catchItem(isBonus = false) {
+                    if (isBonus) {
+                        playTone(783.99, 0.12, 'sine', 0.13);
+                        setTimeout(() => playTone(1174.66, 0.22, 'sine', 0.13), 80);
+                    } else {
+                        playTone(659.25, 0.14, 'sine', 0.1, 880);
+                    }
+                },
+                tap() {
+                    playTone(440, 0.1, 'sine', 0.1, 580);
+                },
+                firework() {
+                    playTone(180 + Math.random() * 140, 0.22, 'triangle', 0.06, 60);
+                }
+            };
+        })();
+
+        // Sound Toggle Button Logic
+        const soundToggleBtn = document.getElementById('soundToggle');
+        const soundIcon = document.getElementById('soundIcon');
+        const soundLabel = document.getElementById('soundLabel');
+
+        soundToggleBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const isOn = SoundFX.toggle();
+            soundIcon.textContent = isOn ? '🔊' : '🔇';
+            soundLabel.textContent = isOn ? 'Ses Açık' : 'Sessiz';
+        });
+
+        /* =========================================================
+           2. GLOBAL BACKGROUND ANIMATION CANVAS
+              - Mode 'warm': Bokeh lights, sparkles, confetti bursts
+              - Mode 'finale': Fireworks + Floating Roses & Petals
+           ========================================================= */
+        const bgCanvas = document.getElementById('bgCanvas');
+        const bgCtx = bgCanvas.getContext('2d');
+        let bgMode = 'warm'; // 'warm' | 'finale'
+
+        let bokehParticles = [];
+        let confettiParticles = [];
+        let fireworks = [];
+        let fireworkSparks = [];
+        let floatingRoses = [];
+
+        function resizeBgCanvas() {
+            bgCanvas.width = window.innerWidth;
+            bgCanvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeBgCanvas);
+        resizeBgCanvas();
+
+        // Initialize warm bokeh & sparkles
+        function initWarmBackground() {
+            bokehParticles = [];
+            const colors = ['rgba(255, 182, 193, 0.35)', 'rgba(253, 213, 177, 0.4)', 'rgba(255, 255, 255, 0.5)', 'rgba(244, 114, 182, 0.22)'];
+            for (let i = 0; i < 28; i++) {
+                bokehParticles.push({
+                    x: Math.random() * bgCanvas.width,
+                    y: Math.random() * bgCanvas.height,
+                    r: 8 + Math.random() * 26,
+                    vx: (Math.random() - 0.5) * 0.5,
+                    vy: -0.25 - Math.random() * 0.55,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    sparkle: Math.random() > 0.65
+                });
+            }
+        }
+        initWarmBackground();
+
+        // Trigger a burst of festive confetti
+        function launchConfetti(count = 75) {
+            const colors = ['#f43f5e', '#fb7185', '#f59e0b', '#fbbf24', '#34d399', '#60a5fa', '#a78bfa'];
+            for (let i = 0; i < count; i++) {
+                confettiParticles.push({
+                    x: bgCanvas.width * (0.2 + Math.random() * 0.6),
+                    y: bgCanvas.height * 0.35 + (Math.random() - 0.5) * 100,
+                    vx: (Math.random() - 0.5) * 11,
+                    vy: -5 - Math.random() * 9,
+                    size: 6 + Math.random() * 6,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    rotation: Math.random() * Math.PI * 2,
+                    vRot: (Math.random() - 0.5) * 0.25,
+                    life: 1
+                });
+            }
+        }
+
+        // Finale Mode: Initialize floating roses & petals
+        function initRoses() {
+            floatingRoses = [];
+            for (let i = 0; i < 26; i++) {
+                floatingRoses.push(createRose(true));
+            }
+        }
+
+        function createRose(randomY = false) {
+            const isFullRose = Math.random() > 0.45;
+            return {
+                x: Math.random() * bgCanvas.width,
+                y: randomY ? Math.random() * bgCanvas.height : -40,
+                size: isFullRose ? (20 + Math.random() * 16) : (10 + Math.random() * 10),
+                vy: 0.9 + Math.random() * 1.4,
+                vx: (Math.random() - 0.5) * 0.8,
+                swayPhase: Math.random() * Math.PI * 2,
+                swaySpeed: 0.02 + Math.random() * 0.02,
+                rotation: Math.random() * Math.PI * 2,
+                vRot: (Math.random() - 0.5) * 0.03,
+                isFullRose
+            };
+        }
+
+        // Finale Mode: Launch a firework rocket
+        function launchFirework(targetX = null, targetY = null) {
+            const startX = targetX !== null ? targetX : bgCanvas.width * (0.12 + Math.random() * 0.76);
+            const destY = targetY !== null ? targetY : bgCanvas.height * (0.12 + Math.random() * 0.38);
+            const hue = Math.floor(Math.random() * 360);
+            fireworks.push({
+                x: startX,
+                y: bgCanvas.height,
+                targetY: destY,
+                vy: -9 - Math.random() * 4,
+                hue,
+                trail: []
+            });
+        }
+
+        function explodeFirework(x, y, hue) {
+            SoundFX.firework();
+            const count = 42 + Math.floor(Math.random() * 24);
+            for (let i = 0; i < count; i++) {
+                const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.2;
+                const speed = 1.8 + Math.random() * 5.2;
+                fireworkSparks.push({
+                    x,
+                    y,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed,
+                    hue: (hue + (Math.random() * 40 - 20) + 360) % 360,
+                    alpha: 1,
+                    decay: 0.012 + Math.random() * 0.015,
+                    size: 2 + Math.random() * 2.5
+                });
+            }
+        }
+
+        let lastFireworkTime = 0;
+
+        function animateBackground(timestamp) {
+            if (bgMode === 'warm') {
+                bgCtx.clearRect(0, 0, bgCanvas.width, bgCanvas.height);
+
+                // Draw bokeh & sparkles
+                for (let p of bokehParticles) {
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    if (p.y < -40) {
+                        p.y = bgCanvas.height + 40;
+                        p.x = Math.random() * bgCanvas.width;
+                    }
+                    if (p.x < -40) p.x = bgCanvas.width + 40;
+                    if (p.x > bgCanvas.width + 40) p.x = -40;
+
+                    bgCtx.beginPath();
+                    bgCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    bgCtx.fillStyle = p.color;
+                    bgCtx.fill();
+                }
+
+                // Draw confetti
+                for (let i = confettiParticles.length - 1; i >= 0; i--) {
+                    const c = confettiParticles[i];
+                    c.x += c.vx;
+                    c.y += c.vy;
+                    c.vy += 0.22; // gravity
+                    c.vx *= 0.99;
+                    c.rotation += c.vRot;
+                    c.life -= 0.009;
+
+                    if (c.life <= 0 || c.y > bgCanvas.height + 30) {
+                        confettiParticles.splice(i, 1);
+                        continue;
+                    }
+
+                    bgCtx.save();
+                    bgCtx.translate(c.x, c.y);
+                    bgCtx.rotate(c.rotation);
+                    bgCtx.globalAlpha = Math.max(0, c.life);
+                    bgCtx.fillStyle = c.color;
+                    bgCtx.fillRect(-c.size / 2, -c.size / 2, c.size, c.size * 0.6);
+                    bgCtx.restore();
+                }
+            } else {
+                // Finale Mode: Semi-transparent clear for glowing firework trails
+                bgCtx.fillStyle = 'rgba(13, 9, 28, 0.22)';
+                bgCtx.fillRect(0, 0, bgCanvas.width, bgCanvas.height);
+
+                // Auto launch fireworks periodically
+                if (!lastFireworkTime || timestamp - lastFireworkTime > 850) {
+                    launchFirework();
+                    if (Math.random() > 0.55) {
+                        setTimeout(() => launchFirework(), 250);
+                    }
+                    lastFireworkTime = timestamp;
+                }
+
+                // Update & draw rockets
+                for (let i = fireworks.length - 1; i >= 0; i--) {
+                    const fw = fireworks[i];
+                    fw.trail.push({ x: fw.x, y: fw.y });
+                    if (fw.trail.length > 6) fw.trail.shift();
+
+                    fw.y += fw.vy;
+                    fw.vy *= 0.985;
+
+                    bgCtx.beginPath();
+                    bgCtx.arc(fw.x, fw.y, 3, 0, Math.PI * 2);
+                    bgCtx.fillStyle = `hsl(${fw.hue}, 100%, 75%)`;
+                    bgCtx.fill();
+
+                    if (fw.y <= fw.targetY || fw.vy > -1.5) {
+                        explodeFirework(fw.x, fw.y, fw.hue);
+                        fireworks.splice(i, 1);
+                    }
+                }
+
+                // Update & draw sparks
+                for (let i = fireworkSparks.length - 1; i >= 0; i--) {
+                    const s = fireworkSparks[i];
+                    s.x += s.vx;
+                    s.y += s.vy;
+                    s.vy += 0.06; // soft gravity
+                    s.vx *= 0.98;
+                    s.alpha -= s.decay;
+
+                    if (s.alpha <= 0) {
+                        fireworkSparks.splice(i, 1);
+                        continue;
+                    }
+
+                    bgCtx.save();
+                    bgCtx.globalAlpha = s.alpha;
+                    bgCtx.beginPath();
+                    bgCtx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
+                    bgCtx.fillStyle = `hsl(${s.hue}, 100%, 65%)`;
+                    bgCtx.fill();
+                    bgCtx.restore();
+                }
+
+                // Update & draw floating roses & petals
+                for (let i = 0; i < floatingRoses.length; i++) {
+                    const r = floatingRoses[i];
+                    r.swayPhase += r.swaySpeed;
+                    r.x += r.vx + Math.sin(r.swayPhase) * 0.9;
+                    r.y += r.vy;
+                    r.rotation += r.vRot;
+
+                    if (r.y > bgCanvas.height + 40) {
+                        floatingRoses[i] = createRose(false);
+                        continue;
+                    }
+
+                    bgCtx.save();
+                    bgCtx.translate(r.x, r.y);
+                    bgCtx.rotate(r.rotation);
+                    if (r.isFullRose) {
+                        bgCtx.font = `${r.size}px serif`;
+                        bgCtx.textAlign = 'center';
+                        bgCtx.textBaseline = 'middle';
+                        bgCtx.fillText('🌹', 0, 0);
+                    } else {
+                        // Draw soft rose petal shape
+                        bgCtx.fillStyle = 'rgba(244, 63, 94, 0.78)';
+                        bgCtx.beginPath();
+                        bgCtx.ellipse(0, 0, r.size * 0.7, r.size * 0.45, 0, 0, Math.PI * 2);
+                        bgCtx.fill();
+                    }
+                    bgCtx.restore();
+                }
+            }
+
+            requestAnimationFrame(animateBackground);
+        }
+
+        /* =========================================================
+           3. STAGE NAVIGATION HELPER
+           ========================================================= */
+        let currentStage = 1;
+
+        function goToStage(stageNum) {
+            const prevEl = document.getElementById(`stage${currentStage}`);
+            const nextEl = document.getElementById(`stage${stageNum}`);
+
+            if (prevEl) {
+                prevEl.style.opacity = '0';
+                prevEl.style.transform = 'translateY(-14px) scale(0.98)';
+                setTimeout(() => {
+                    prevEl.classList.remove('active');
+                    prevEl.style.opacity = '';
+                    prevEl.style.transform = '';
+
+                    currentStage = stageNum;
+                    nextEl.classList.add('active');
+                }, 350);
+            }
+        }
+
+        /* =========================================================
+           4. STAGE 1: OPENING SCREEN LOGIC
+           ========================================================= */
+        document.getElementById('startBtn').addEventListener('click', () => {
+            SoundFX.chime();
+            launchConfetti(60);
+            goToStage(2);
+        });
+
+        /* =========================================================
+           5. STAGE 2: QUESTION STAGE LOGIC
+           ========================================================= */
+        const btnTea = document.getElementById('btnTea');
+        const btnCoffee = document.getElementById('btnCoffee');
+        const questionFeedback = document.getElementById('questionFeedback');
+        let answeredCorrectly = false;
+
+        btnTea.addEventListener('click', () => {
+            if (answeredCorrectly) return;
+            SoundFX.error();
+
+            // Trigger shake animation on Çay button
+            btnTea.classList.remove('animate-shake');
+            void btnTea.offsetWidth; // Force reflow
+            btnTea.classList.add('animate-shake');
+
+            questionFeedback.innerHTML = `
+                <div class="inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-rose-100 border border-rose-300 text-rose-700 font-semibold text-sm sm:text-base shadow-sm">
+                    <span>Yanlış! ❌ Tekrar dene.</span>
+                </div>
+            `;
+        });
+
+        btnCoffee.addEventListener('click', () => {
+            if (answeredCorrectly) return;
+            answeredCorrectly = true;
+            SoundFX.success();
+            launchConfetti(95);
+
+            btnCoffee.classList.add('ring-4', 'ring-emerald-400', 'scale-105');
+
+            questionFeedback.innerHTML = `
+                <div class="inline-flex items-center gap-2 px-6 py-2.5 rounded-2xl bg-emerald-100 border border-emerald-300 text-emerald-800 font-bold text-base sm:text-lg shadow-sm animate-bounce">
+                    <span>Doğru! ✅</span>
+                </div>
+            `;
+
+            setTimeout(() => {
+                goToStage(3);
+            }, 1300);
+        });
+
+        /* =========================================================
+           6. STAGE 3: 30-SECOND MINI BARISTA COFFEE GAME
+           ========================================================= */
+        const gameTimerEl = document.getElementById('gameTimer');
+        const gameScoreEl = document.getElementById('gameScore');
+        const gameStartOverlay = document.getElementById('gameStartOverlay');
+        const gameEndOverlay = document.getElementById('gameEndOverlay');
+        const finalScoreEl = document.getElementById('finalScore');
+
+        const orderCardEl = document.getElementById('orderCard');
+        const orderNameEl = document.getElementById('orderName');
+        const orderSlotsEl = document.getElementById('orderSlots');
+        const baristaPopupEl = document.getElementById('baristaPopup');
+        const coffeeCupWrap = document.getElementById('coffeeCupWrap');
+        const cupSteamEl = document.getElementById('cupSteam');
+
+        const layerCoffee = document.getElementById('layerCoffee');
+        const layerMilk = document.getElementById('layerMilk');
+        const layerIce = document.getElementById('layerIce');
+        const layerChoco = document.getElementById('layerChoco');
+
+        const ingredientMeta = {
+            coffee: { emoji: '☕', label: 'Kahve' },
+            milk: { emoji: '🥛', label: 'Süt' },
+            ice: { emoji: '🧊', label: 'Buz' },
+            choco: { emoji: '🍫', label: 'Çikolata' }
+        };
+
+        const drinkRecipes = [
+            { name: 'Sade Kahve', items: ['coffee'] },
+            { name: 'Sütlü Kahve', items: ['coffee', 'milk'] },
+            { name: 'Buzlu Kahve', items: ['coffee', 'ice'] },
+            { name: 'Mocha', items: ['coffee', 'milk', 'choco'] },
+            { name: 'Buzlu Latte', items: ['coffee', 'milk', 'ice'] },
+            { name: 'Çikolatalı Kahve', items: ['coffee', 'choco'] }
+        ];
+
+        let baristaRunning = false;
+        let cupsMade = 0;
+        let timeLeft = 30;
+        let timerInterval = null;
+        let currentOrder = null;
+        let addedIngredients = new Set();
+        let lastRecipeIndex = -1;
+        let isTransitioningOrder = false;
+
+        function resetCupVisuals() {
+            layerCoffee.style.height = '0%';
+            layerMilk.style.height = '0%';
+            layerChoco.style.height = '0%';
+            layerIce.style.opacity = '0';
+            cupSteamEl.style.opacity = '0';
+        }
+
+        function pickNextOrder() {
+            let idx;
+            do {
+                idx = Math.floor(Math.random() * drinkRecipes.length);
+            } while (idx === lastRecipeIndex && drinkRecipes.length > 1);
+            lastRecipeIndex = idx;
+
+            currentOrder = drinkRecipes[idx];
+            addedIngredients = new Set();
+            isTransitioningOrder = false;
+            resetCupVisuals();
+            renderOrderCard();
+        }
+
+        function renderOrderCard() {
+            orderNameEl.textContent = currentOrder.name;
+            orderSlotsEl.innerHTML = currentOrder.items.map(key => {
+                const done = addedIngredients.has(key);
+                const meta = ingredientMeta[key];
+                return `
+                    <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border-2 transition-all duration-200 ${
+                        done
+                            ? 'bg-emerald-100 border-emerald-400 text-emerald-800 scale-105'
+                            : 'bg-amber-50 border-amber-200 text-stone-700'
+                    }">
+                        <span class="text-xl">${meta.emoji}</span>
+                        <span class="text-xs sm:text-sm font-semibold">${meta.label}</span>
+                        ${done ? '<span class="text-sm font-bold text-emerald-600">✓</span>' : ''}
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function showBaristaPopup(text, isSuccess = true) {
+            baristaPopupEl.className = `pointer-events-none absolute -top-6 left-1/2 z-30 whitespace-nowrap font-bold text-base sm:text-lg px-3 py-1 rounded-full shadow-sm animate-pop-success ${
+                isSuccess ? 'bg-emerald-100 text-emerald-800 border border-emerald-300' : 'bg-rose-100 text-rose-700 border border-rose-300'
+            }`;
+            baristaPopupEl.textContent = text;
+            void baristaPopupEl.offsetWidth;
+        }
+
+        function handleIngredientTap(ingredientKey) {
+            if (!baristaRunning || isTransitioningOrder || !currentOrder) return;
+
+            if (!currentOrder.items.includes(ingredientKey)) {
+                // Not in this order
+                SoundFX.error();
+                orderCardEl.classList.remove('animate-shake');
+                void orderCardEl.offsetWidth;
+                orderCardEl.classList.add('animate-shake');
+                showBaristaPopup('Bu siparişte yok! 😅', false);
+                return;
+            }
+
+            if (addedIngredients.has(ingredientKey)) {
+                // Already added
+                SoundFX.tap();
+                return;
+            }
+
+            // Add ingredient to cup
+            addedIngredients.add(ingredientKey);
+            SoundFX.catchItem(false);
+
+            // Animate cup splash
+            coffeeCupWrap.classList.remove('animate-cup-splash');
+            void coffeeCupWrap.offsetWidth;
+            coffeeCupWrap.classList.add('animate-cup-splash');
+
+            // Update visual cup layers
+            if (ingredientKey === 'coffee') {
+                layerCoffee.style.height = '45%';
+                cupSteamEl.style.opacity = '1';
+            } else if (ingredientKey === 'milk') {
+                layerMilk.style.height = '30%';
+            } else if (ingredientKey === 'choco') {
+                layerChoco.style.height = '18%';
+            } else if (ingredientKey === 'ice') {
+                layerIce.style.opacity = '1';
+            }
+
+            renderOrderCard();
+
+            // Check if order is complete
+            if (addedIngredients.size === currentOrder.items.length) {
+                isTransitioningOrder = true;
+                cupsMade++;
+                gameScoreEl.textContent = `Hazırlanan: ${cupsMade} ☕`;
+                SoundFX.catchItem(true);
+                showBaristaPopup('+1 ☕ Harika!', true);
+
+                setTimeout(() => {
+                    if (baristaRunning) {
+                        pickNextOrder();
+                    }
+                }, 480);
+            }
+        }
+
+        document.querySelectorAll('.ingredient-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                handleIngredientTap(btn.dataset.ingredient);
+            });
+        });
+
+        function startBaristaGame() {
+            gameStartOverlay.classList.add('hidden');
+            gameEndOverlay.classList.add('hidden');
+            gameEndOverlay.classList.remove('flex');
+
+            cupsMade = 0;
+            timeLeft = 30;
+            baristaRunning = true;
+
+            gameScoreEl.textContent = 'Hazırlanan: 0 ☕';
+            gameTimerEl.textContent = '30 sn';
+
+            SoundFX.chime();
+            pickNextOrder();
+
+            clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                gameTimerEl.textContent = `${Math.max(0, timeLeft)} sn`;
+                if (timeLeft <= 0) {
+                    endBaristaGame();
+                }
+            }, 1000);
+        }
+
+        function endBaristaGame() {
+            baristaRunning = false;
+            clearInterval(timerInterval);
+
+            SoundFX.success();
+            launchConfetti(85);
+
+            finalScoreEl.textContent = cupsMade;
+            gameEndOverlay.classList.remove('hidden');
+            gameEndOverlay.classList.add('flex');
+        }
+
+        document.getElementById('startGameBtn').addEventListener('click', startBaristaGame);
+        document.getElementById('goToEnvelopeBtn').addEventListener('click', () => {
+            SoundFX.chime();
+            goToStage(4);
+        });
+
+        /* =========================================================
+           7. STAGE 4 & 5: ENVELOPE, TYPEWRITER LETTER, ROSES & FIREWORKS
+           ========================================================= */
+        const envelopeWrapper = document.getElementById('envelopeWrapper');
+        const envelopeCounter = document.getElementById('envelopeCounter');
+        const typewriterText = document.getElementById('typewriterText');
+        const typewriterCursor = document.getElementById('typewriterCursor');
+        const letterActions = document.getElementById('letterActions');
+
+        const birthdayMessage = "Doğum günün kutlu olsun abla, iyi ki varsın. Rabbim nice hayırlı güzel ömürler nasip eylesin, gönlünden geçen her güzel şeyi kabul eylesin, seni dünya ve ahirette mutlu etsin. Kimi zaman bir abla, kimi zaman bir dost benim için... İyi ki doğdun! 🌹🎂✨";
+
+        let envelopeTapCount = 0;
+        let envelopeOpened = false;
+        let lastTapTimestamp = 0;
+        let typewriterTimer = null;
+
+        function handleEnvelopeInteraction() {
+            if (currentStage !== 4 || envelopeOpened) return;
+
+            // Prevent accidental double-firing from touch + click
+            const now = Date.now();
+            if (now - lastTapTimestamp < 180) return;
+            lastTapTimestamp = now;
+
+            envelopeTapCount++;
+
+            if (envelopeTapCount === 1) {
+                SoundFX.tap();
+                envelopeWrapper.classList.remove('animate-float');
+                envelopeWrapper.classList.add('animate-wiggle', 'cracked');
+
+                envelopeCounter.innerHTML = `
+                    <span class="px-4 py-1.5 rounded-full bg-rose-500 text-white text-sm font-bold shadow-md animate-pulse">
+                        1/2 - Bir kere daha! ✨
+                    </span>
+                `;
+
+                setTimeout(() => {
+                    envelopeWrapper.classList.remove('animate-wiggle');
+                }, 520);
+            } else if (envelopeTapCount >= 2) {
+                envelopeOpened = true;
+                SoundFX.success();
+                envelopeWrapper.classList.add('opened');
+
+                envelopeCounter.innerHTML = `
+                    <span class="px-4 py-1.5 rounded-full bg-emerald-500 text-white text-sm font-bold shadow-md">
+                        2/2 - Açılıyor... ✨
+                    </span>
+                `;
+
+                // Transition to Stage 5: magical night sky with fireworks and roses
+                setTimeout(() => {
+                    document.body.classList.remove('bg-festive-warm');
+                    document.body.classList.add('bg-festive-night');
+                    bgMode = 'finale';
+                    initRoses();
+                    launchFirework();
+                    setTimeout(() => launchFirework(), 300);
+                    setTimeout(() => launchFirework(), 600);
+
+                    goToStage(5);
+                    setTimeout(() => startTypewriter(), 400);
+                }, 680);
+            }
+        }
+
+        // Listen for taps/clicks anywhere on Stage 4 before envelope opens
+        document.getElementById('stage4').addEventListener('click', (e) => {
+            if (!envelopeOpened) {
+                handleEnvelopeInteraction();
+            }
+        });
+
+        // Listen for Enter key on desktop
+        window.addEventListener('keydown', (e) => {
+            if (currentStage === 4 && !envelopeOpened && e.key === 'Enter') {
+                e.preventDefault();
+                handleEnvelopeInteraction();
+            }
+        });
+
+        function startTypewriter() {
+            clearTimeout(typewriterTimer);
+            typewriterText.textContent = '';
+            typewriterCursor.style.display = 'inline-block';
+            letterActions.classList.add('hidden');
+
+            // Use Array.from so multi-byte emojis (🌹🎂✨) type cleanly as single characters
+            const chars = Array.from(birthdayMessage);
+            let idx = 0;
+
+            function typeNext() {
+                if (idx < chars.length) {
+                    typewriterText.textContent += chars[idx];
+                    idx++;
+                    const delay = chars[idx - 1] === '.' || chars[idx - 1] === ',' || chars[idx - 1] === ';' ? 160 : 50;
+                    typewriterTimer = setTimeout(typeNext, delay);
+                } else {
+                    // Finished typing
+                    typewriterCursor.style.display = 'none';
+                    letterActions.classList.remove('hidden');
+                    launchFirework();
+                    setTimeout(() => launchFirework(), 280);
+                }
+            }
+
+            typewriterTimer = setTimeout(typeNext, 450);
+        }
+
+        // Extra Fireworks Button
+        document.getElementById('extraFireworksBtn').addEventListener('click', (e) => {
+            e.stopPropagation();
+            launchFirework();
+            setTimeout(() => launchFirework(), 180);
+            setTimeout(() => launchFirework(), 360);
+            for (let i = 0; i < 4; i++) {
+                floatingRoses.push(createRose(false));
+            }
+        });
+
+        // Re-read Letter Button
+        document.getElementById('rereadBtn').addEventListener('click', (e) => {
+            e.stopPropagation();
+            SoundFX.chime();
+            startTypewriter();
+        });
+
+        /* =========================================================
+           8. INITIALIZE ON WINDOW LOAD
+           ========================================================= */
+        window.onload = function () {
+            resizeBgCanvas();
+            requestAnimationFrame(animateBackground);
+            // Trigger opening celebratory confetti burst
+            setTimeout(() => launchConfetti(90), 250);
+        };
+    </script>
+</body>
+</html>
